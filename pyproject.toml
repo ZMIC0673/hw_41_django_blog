@@ -6,3 +6,5 @@ dependencies = [
     "django>=6.1.4",
     "django-environ>=0.14.0",
 ]
+[tool.mypy]
+ignore_missing_imports = true
