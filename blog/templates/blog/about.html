@@ -1,17 +1,39 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
     <head>
-        <meta charset="utf-8">
+        <meta charset="UTF-8">
         <title>{{ title }}</title>
+        <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
     </head>
     <body>
-        <h1>{{ title }}</h1>
-        <p>Проект ведёт {{ author.name }}.</p>
-        <h2>Технологии проекта</h2>
-        <ul>
-            <li>{{ technologies.0 }}</li>
-            <li>{{ technologies.1 }}</li>
-            <li>{{ technologies.2 }}</li>
-        </ul>
+        <main class="container">
+            <nav class="nav">
+                <div class="nav__links">
+                    <a href="{% url 'home' %}">Главная</a>
+                    <a href="{% url 'post_list' %}">Публикации</a>
+                    <a href="{% url 'about' %}">О проекте</a>
+                </div>
+            </nav>
+            <section class="card">
+                <h1>{{ title }}</h1>
+                {% if status == "draft" %}
+                    <span class="badge badge--closed">Черновик</span>
+                {% elif status == "beta" %}
+                    <span class="badge badge--mid">Бета</span>
+                {% else %}
+                    <span class="badge badge--open">Проект открыт</span>
+                {% endif %}
+                <p>Проект ведёт {{ author.name }}</p>
+            </section>
+            <section class="card">
+                <h2>Технологии проекта</h2>
+                <ul>
+                    <li>{{ technologies.0 }}</li>
+                    <li>{{ technologies.1 }}</li>
+                    <li>{{ technologies.2 }}</li>
+                </ul>
+            </section>
+        </main>
     </body>
 </html>

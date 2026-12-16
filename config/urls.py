@@ -4,7 +4,7 @@ from django.urls import path
 from blog import views
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("", views.index, name="index"),
+    path("", views.index, name="home"),
+    path("posts/", views.post_list, name="post_list"),
     path("about/", views.about, name="about"),
 ]
