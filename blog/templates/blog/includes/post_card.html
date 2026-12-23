@@ -1,0 +1,13 @@
+{% load static %}
+<article class="post-card {% if post.rating == 3 %}post-card--featured{% endif %}">
+    {% if post.image %}
+        <img src="{% static 'blog/images/'|add:post.image %}"
+             alt="{{ post.title }}">
+    {% else %}
+        <div class="card__placeholder">Без обложки</div>
+    {% endif %}
+    <p class="muted">{{ post.category.name }}</p>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.description|truncatewords:20 }}</p>
+    <p class="muted">Автор: {{ post.author }} · Просмотры: {{ post.views }} · Рейтинг: {{ post.rating }}/3</p>
+</article>

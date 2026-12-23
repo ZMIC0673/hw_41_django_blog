@@ -1,40 +1,28 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <title>{{ title_42 }}</title>
-        <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
-    </head>
-    <body>
-        <main class="container">
-            <nav class="nav">
-                <div class="nav__links">
-                    <a href="{% url 'home' %}">Главная</a>
-                    <a href="{% url 'post_list' %}">Публикации</a>
-                    <a href="{% url 'about' %}">О проекте</a>
-                </div>
-            </nav>
-            <section class="hero">
-                <h1>{{ title }}</h1>
-                <p>{{ description }}</p>
-            </section>
-            <section class="hero">
-                <h1>{{ title_42 }}</h1>
-                <p>{{ description_42 }}</p>
-            </section>
-            <section class="card">
-                <h2>Автор</h2>
-                <p>{{ author.name }} — {{ author.role }}</p>
-            </section>
-            <section class="card">
-                <h2>Теги блога</h2>
-                <ul>
-                    <li>{{ tags.0 }}</li>
-                    <li>{{ tags.1 }}</li>
-                    <li>{{ tags.2 }}</li>
-                </ul>
-            </section>
-        </main>
-    </body>
-</html>
+{% extends "blog/base.html" %}
+{% block title %}{{ title_43 }} — Блог Рика и Морти{% endblock %}
+{% block content %}
+    <section class="hero">
+        <h1>{{ title }}</h1>
+        <p>{{ description }}</p>
+    </section>
+    <section class="hero">
+        <h1>{{ title_42 }}</h1>
+        <p>{{ description_42 }}</p>
+    </section>
+    <section class="hero">
+        <h1>{{ title_43 }}</h1>
+        <p>{{ description_43 }}</p>
+    </section>
+    <section class="card">
+        <h2>Автор</h2>
+        <p>{{ author.name }} — {{ author.role }}</p>
+    </section>
+    <section class="card">
+        <h2>Теги блога</h2>
+        <ul>
+            <li>{{ tags.0 }}</li>
+            <li>{{ tags.1 }}</li>
+            <li>{{ tags.2 }}</li>
+        </ul>
+    </section>
+{% endblock %}
