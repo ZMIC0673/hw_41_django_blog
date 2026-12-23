@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from .data import CATEGORIES, POSTS
 from django.http import Http404
+from django.core.paginator import Paginator
 
 
 def index(request):
@@ -19,6 +20,12 @@ def index(request):
             "чтение настроек через django-environ",
             "вывод трёх страниц через render",
             "размещение проекта на GitHub",
+            "единый каркас base.html (extends, block)",
+            "вставка карточек через include",
+            "детальная страница по slug",
+            "GET-поиск по заголовку и описанию",
+            "фильтрация по категориям через GET-параметры",
+            "пагинация ленты через Paginator",
         ],
     }
     return render(request, "blog/index.html", context)
@@ -30,7 +37,16 @@ def about(request):
         "author": {
             "name": "Зверьков М. В.",
         },
-        "technologies": ["Python", "Django", "django-environ"],
+        "technologies": [
+            "Python",
+            "Django",
+            "django-environ",
+            "Django Templates: extends, block, include, url, static",
+            "шаблонные фильтры: truncatewords, linebreaks, join, add, length, urlencode",
+            "GET-параметры и request.GET",
+            "Paginator (django.core.paginator)",
+            "Git и GitHub",
+        ],
         "status": "draft",
     }
     return render(request, "blog/about.html", context)
@@ -41,6 +57,9 @@ def post_list(request):
     cat = request.GET.get("cat", "").strip()
 
     filtered_posts = [post for post in POSTS if post["is_published"]]
+
+    for index, post in enumerate(filtered_posts, start=1):
+        post["global_number"] = index
 
     if cat:
         filtered_posts = [
@@ -56,9 +75,13 @@ def post_list(request):
             or q_lower in post["description"].lower()
         ]
 
+    paginator = Paginator(filtered_posts, 5)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
     context = {
         "title": "Лента публикаций",
         "categories": CATEGORIES,
+        "page_obj": page_obj,
         "posts": filtered_posts,
         "q": q,
         "cat": cat,

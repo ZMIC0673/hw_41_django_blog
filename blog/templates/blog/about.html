@@ -1,8 +1,8 @@
 {% extends "blog/base.html" %}
+{% block title %}О проекте{% endblock %}
 {% load static %}
 {% block content %}
     <section class="card">
-        <h1>{{ title }}</h1>
         {% if status == "draft" %}
             <span class="badge badge--closed">Черновик</span>
         {% elif status == "beta" %}
@@ -15,9 +15,9 @@
     <section class="card">
         <h2>Технологии проекта</h2>
         <ul>
-            <li>{{ technologies.0 }}</li>
-            <li>{{ technologies.1 }}</li>
-            <li>{{ technologies.2 }}</li>
+            {% for tech in technologies %}
+                <li>{{ tech }}</li>
+            {% endfor %}
         </ul>
     </section>
 {% endblock %}

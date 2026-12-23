@@ -1,5 +1,5 @@
 {% extends "blog/base.html" %}
-{% block title %}{{ title_43 }} — Блог Рика и Морти{% endblock %}
+{% block title %}{{ title_43 }}{% endblock %}
 {% block content %}
     <section class="hero">
         <h1>{{ title }}</h1>
@@ -20,9 +20,9 @@
     <section class="card">
         <h2>Теги блога</h2>
         <ul>
-            <li>{{ tags.0 }}</li>
-            <li>{{ tags.1 }}</li>
-            <li>{{ tags.2 }}</li>
+            {% for tag in tags %}
+                <li>{{ tag }}</li>
+            {% endfor %}
         </ul>
     </section>
 {% endblock %}
