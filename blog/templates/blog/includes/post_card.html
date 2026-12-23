@@ -10,4 +10,5 @@
     <h3>{{ post.title }}</h3>
     <p>{{ post.description|truncatewords:20 }}</p>
     <p class="muted">Автор: {{ post.author }} · Просмотры: {{ post.views }} · Рейтинг: {{ post.rating }}/3</p>
+    <a href="{% url 'post_detail' post.slug %}">Читать пост »</a>
 </article>

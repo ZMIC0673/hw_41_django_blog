@@ -1,0 +1,19 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} — Блог Рика и Морти{% endblock %}
+{% block content %}
+    <article class="post">
+        {% if post.image %}
+            <img src="{% static 'blog/images/'|add:post.image %}"
+                 alt="{{ post.title }}">
+        {% else %}
+            <div class="card__placeholder">Без обложки</div>
+        {% endif %}
+        <p class="muted">{{ post.category.name }}</p>
+        <h1>{{ post.title }}</h1>
+        <div class="post__text">{{ post.text|linebreaks }}</div>
+        <p>Хэштеги: {{ post.tags|join:", " }}</p>
+        <p class="muted">Автор: {{ post.author }} · Просмотры: {{ post.views }} · Рейтинг: {{ post.rating }}/3</p>
+        <a href="{% url 'post_list' %}">← Назад к публикациям</a>
+    </article>
+{% endblock %}

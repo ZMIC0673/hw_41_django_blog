@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .data import CATEGORIES, POSTS
+from django.http import Http404
 
 
 def index(request):
@@ -43,3 +44,20 @@ def post_list(request):
         "posts": posts,
     }
     return render(request, "blog/post_list.html", context)
+
+
+def post_detail(request, post_slug):
+    post = None
+    for item in POSTS:
+        if item["slug"] == post_slug and item["is_published"]:
+            post = item
+            break
+
+    if post is None:
+        raise Http404("Публикация не найдена")
+
+    context = {
+        "title": post["title"],
+        "post": post,
+    }
+    return render(request, "blog/post_detail.html", context)
