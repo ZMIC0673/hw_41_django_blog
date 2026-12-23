@@ -37,27 +37,41 @@ def about(request):
 
 
 def post_list(request):
-    posts = [post for post in POSTS if post["is_published"]]
+    q = request.GET.get("q", "").strip()
+    cat = request.GET.get("cat", "").strip()
+
+    filtered_posts = [post for post in POSTS if post["is_published"]]
+
+    if cat:
+        filtered_posts = [
+            post for post in filtered_posts if post["category"]["slug"] == cat
+        ]
+
+    if q:
+        q_lower = q.lower()
+        filtered_posts = [
+            post
+            for post in filtered_posts
+            if q_lower in post["title"].lower()
+            or q_lower in post["description"].lower()
+        ]
+
     context = {
-        "title": "Публикации",
+        "title": "Лента публикаций",
         "categories": CATEGORIES,
-        "posts": posts,
+        "posts": filtered_posts,
+        "q": q,
+        "cat": cat,
+        "total_count": len(filtered_posts),
     }
     return render(request, "blog/post_list.html", context)
 
 
 def post_detail(request, post_slug):
-    post = None
-    for item in POSTS:
-        if item["slug"] == post_slug and item["is_published"]:
-            post = item
-            break
-
+    post = next(
+        (p for p in POSTS if p["is_published"] and p["slug"] == post_slug),
+        None,
+    )
     if post is None:
         raise Http404("Публикация не найдена")
-
-    context = {
-        "title": post["title"],
-        "post": post,
-    }
-    return render(request, "blog/post_detail.html", context)
+    return render(request, "blog/post_detail.html", {"post": post})

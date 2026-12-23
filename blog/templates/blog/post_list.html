@@ -1,22 +1,40 @@
 {% extends "blog/base.html" %}
-{% load static %}
+{% block title %}
+    Список публикаций — {{ block.super }}
+{% endblock %}
+{% block nav_extra %}
+    <span>Публикаций в ленте: {{ total_count }}</span>
+{% endblock nav_extra %}
 {% block content %}
-    <section class="hero">
-        <h1>{{ title }}</h1>
-    </section>
-    <section class="card">
-        <h2>Категории</h2>
-        <ul class="categories">
+    <h1>{{ title }}</h1>
+    <form method="get" action="{% url 'post_list' %}" class="search-form">
+        <input type="search"
+               name="q"
+               value="{{ q }}"
+               placeholder="Поиск публикаций...">
+        <button type="submit" class="button">Найти</button>
+        <a href="{% url 'post_list' %}">Сбросить</a>
+        <fieldset class="search-cats">
+            <legend>Категории</legend>
+            <label>
+                <input type="radio" name="cat" value="" {% if not cat %}checked{% endif %}>
+                Все категории
+            </label>
             {% for category in categories %}
-                <li>{{ category.name }}</li>
+                <label>
+                    <input type="radio"
+                           name="cat"
+                           value="{{ category.slug }}"
+                           {% if cat == category.slug %}checked{% endif %}>
+                    {{ category.name }}
+                </label>
             {% endfor %}
-        </ul>
-    </section>
+        </fieldset>
+    </form>
     <section id="results" class="post-list">
         {% for post in posts %}
             {% include "blog/includes/post_card.html" with post=post %}
         {% empty %}
-            <p>Публикаций пока нет</p>
+            <div class="empty-state">Нет постов для отображения.</div>
         {% endfor %}
-    </section>
-{% endblock %}
+{% endblock content %}
